@@ -13,22 +13,36 @@ import { CopyText, splitCopy } from "@/components/public/CopyText";
  *  1. TitleBand: eyebrow and H1 on the site's left edge (Container wide),
  *     with the service tags line where a page has one;
  *  2. the full-width PageBanner (3:2 on phones, 2880 × 1350 from 640px up);
- *  3. BioSection blocks: Bio's reading column (READING_COLUMN: since 22-11
+ *  3. BioSection blocks: the reading column (READING_COLUMN: since 22-11
  *     the page container's full content width, 1088px on desktop; 42rem
  *     until 19-11, 54rem until 22-11) on the same left edge as the eyebrow
  *     and H1 (VP, 16-11: "left aligned uniform with the whole website"; it
  *     used to sit centred), Bio's vertical rhythm (64px / 80px padding, a
  *     hairline between sections), the lead in .tpl-lead, chapter headings
- *     and body copy in Bio's sizes;
+ *     and body copy in Bio's sizes. Bio itself is the exception since 30-11:
+ *     its sections pass BIO_COLUMN, the centred 42rem column of 16-11;
  *  4. Read more where the copy runs long (the shared <ReadMore>; since
  *     22-11 only on Bio itself: VP took it off Concerts and Custom Music);
  *  5. one rounded pill CTA on the column's left edge (TemplateCta).
  *
- * Measured on Bio (1440 / 390): eyebrow Inter 11.52px 700, H1 Archivo
- * 48 / 36px 620, chapter heading 36 / 30px, body Inter 16 / 26px, column
- * x 176 / 20 (the eyebrow's edge) and 1088 / 350 wide, Read more 13px,
- * pill 160 × 47.
+ * Measured on Bio before 30-11 (1440 / 390): eyebrow Inter 11.52px 700, H1
+ * Archivo 48 / 36px 620, chapter heading 36 / 30px, body Inter 16 / 26px,
+ * Read more 13px, pill 160 × 47. The column, measured 30-11: x 176 / 20
+ * (the eyebrow's edge) and 1088 / 350 wide on Concerts; x 384 / 20 and
+ * 672 / 350 wide on Bio, with the pill on its left edge.
  */
+
+/**
+ * Bio's own column. 30-11 (VP: "rollback the bio page to the after you
+ * reduced the font size/removed boldness from this text and the alignment
+ * was in the middle … do it for bio page ONLY"): 42rem / 672px, centred in
+ * Container wide, exactly as Bio stood on 16-11 (5e3d852), when N04-14 had
+ * made the intro lighter and a little smaller (.tpl-lead, unchanged since).
+ * The 16-11 left alignment and the 19-11 and 22-11 widenings are undone on
+ * Bio only; Concerts, Live Piano, Music Production and Custom Music keep
+ * READING_COLUMN.
+ */
+export const BIO_COLUMN = "mx-auto max-w-2xl";
 
 /**
  * Bio's reading column, shared by Bio, Concerts, Live Piano, Music
@@ -78,17 +92,20 @@ export function TitleBand({
 }
 
 /** One block of the reading column, with Bio's padding; `divider` adds the
- *  hairline Bio draws between its intro and its story. */
+ *  hairline Bio draws between its intro and its story. `column` is
+ *  READING_COLUMN everywhere except on Bio, which passes BIO_COLUMN. */
 export function BioSection({
   children,
   divider = false,
   className = "",
   labelledBy,
+  column = READING_COLUMN,
 }: {
   children: ReactNode;
   divider?: boolean;
   className?: string;
   labelledBy?: string;
+  column?: string;
 }) {
   return (
     <section
@@ -96,7 +113,7 @@ export function BioSection({
       className={`py-16 sm:py-20 ${divider ? "border-t border-line" : ""} ${className}`}
     >
       <Container wide>
-        <div className={READING_COLUMN}>{children}</div>
+        <div className={column}>{children}</div>
       </Container>
     </section>
   );

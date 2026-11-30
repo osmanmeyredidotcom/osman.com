@@ -116,11 +116,11 @@ describe("homepage strip (N19-01)", () => {
 });
 
 describe("reading column (N19-04/05)", () => {
-  it("runs the container's full width on Bio, the Bio-template pages and Custom Music (VP, 22-11)", () => {
+  it("runs the container's full width on the Bio-template pages and Custom Music (VP, 22-11; Bio is centred again since 30-11)", () => {
     expect(READING_COLUMN).toBe("max-w-none");
-    expect(read("src/components/public/BioTemplate.tsx")).toContain(
-      "<div className={READING_COLUMN}>{children}</div>"
-    );
+    const tpl = read("src/components/public/BioTemplate.tsx");
+    expect(tpl).toContain("column = READING_COLUMN,");
+    expect(tpl).toContain("<div className={column}>{children}</div>");
     expect(read("src/app/(public)/services/music-library/page.tsx")).toContain("READING_COLUMN");
   });
 });
