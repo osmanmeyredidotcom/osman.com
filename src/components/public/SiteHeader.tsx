@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getServiceNav } from "@/server/copy";
+import { getPageCopy, getServiceNav } from "@/server/copy";
 import type { SiteSettings } from "@/lib/types";
 import { HeaderScroll } from "./HeaderScroll";
 import { FullscreenMenu } from "./FullscreenMenu";
@@ -12,7 +12,10 @@ import { LogoWordmark } from "@/components/LogoWordmark";
  * and stays above the menu veil (z-70) so the vinyl remains the close control.
  */
 export async function SiteHeader({ settings }: { settings: SiteSettings }) {
-  const serviceLinks = await getServiceNav();
+  // 30-11 (client list): the menu's Booking & Inquiries is the Contact page's
+  // bookings address (Studio: Pages, Contact, "Bookings email"), not the
+  // general one, so both always show the same address.
+  const [serviceLinks, contact] = await Promise.all([getServiceNav(), getPageCopy("contact")]);
   return (
     <header className="site-header sticky top-0 z-70 border-b border-line bg-canvas">
       <HeaderScroll />
@@ -26,7 +29,7 @@ export async function SiteHeader({ settings }: { settings: SiteSettings }) {
         >
           <LogoWordmark className="h-5 sm:h-6" />
         </Link>
-        <FullscreenMenu settings={settings} serviceLinks={serviceLinks} />
+        <FullscreenMenu settings={settings} serviceLinks={serviceLinks} bookingsEmail={contact("bookingsEmail")} />
       </div>
     </header>
   );

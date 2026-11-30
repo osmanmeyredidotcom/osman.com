@@ -257,7 +257,11 @@ export const demoVideos: LiveVideoRecord[] = [
     id: "vid-website-landscape",
     slug: "live-highlights-landscape",
     title: "Live piano by Osman Meyredi: a short preview of what he brings to a room.",
-    description: null,
+    // 30-11 (client list): the introduction under the left card's caption,
+    // beside the Cinetol video, as in the Studio since 30-11. The client's
+    // spaced hyphens are set as en dashes, the site's style.
+    description:
+      "Solo piano, played live.\n\nOsman reads the room as he plays. He plays between his own compositions and – if requested – carefully chosen covers, from light classical and jazz to pop and film music. He follows the mood of the moment rather than a fixed setlist, so no two evenings sound the same.",
     platform: "youtube",
     videoUrl: "https://youtu.be/B_5JO87fpgI",
     thumbnailUrl: null,

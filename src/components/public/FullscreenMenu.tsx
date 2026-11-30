@@ -72,10 +72,13 @@ let vinylAngle = 0;
 export function FullscreenMenu({
   settings,
   serviceLinks,
+  bookingsEmail,
 }: {
   settings: SiteSettings;
   /** Studio-editable service names (label per fixed route). */
   serviceLinks?: { label: string; href: string }[];
+  /** The Contact page's bookings address (Studio: Pages, Contact). */
+  bookingsEmail: string;
 }) {
   const [state, setState] = useState<"closed" | "open" | "closing">("closed");
   const open = state === "open";
@@ -312,10 +315,14 @@ export function FullscreenMenu({
             <div className="fs-meta flex flex-col justify-end gap-8 border-line lg:border-l lg:pl-10">
               <div>
                 <LogoWordmark label="Osman Meyredi" className="h-5 sm:h-6 text-ink" />
+                {/* 30-11 (client list, verbatim): the roles and where he
+                    comes from and works, replacing "Multi-instrumentalist ·
+                    bassist · composer" and "Amsterdam · Netherlands · Italy
+                    · Europe". */}
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                  Multi-instrumentalist · bassist · composer
+                  Artist, Multi-instrumentalist, Vocalist, Music Director, Producer.
                   <br />
-                  Amsterdam · Netherlands · Italy · Europe
+                  Rooted in Italy, based in Amsterdam, performing across Europe and beyond.
                 </p>
               </div>
               {socials.length > 0 && (
@@ -325,9 +332,10 @@ export function FullscreenMenu({
                 </div>
               )}
               <div>
+                {/* 30-11 (client list): bookings@, not the general info@. */}
                 <p className="eyebrow mb-3">Booking &amp; Inquiries</p>
-                <a href={`mailto:${settings.contactEmail}`} className="u-link text-sm">
-                  {settings.contactEmail}
+                <a href={`mailto:${bookingsEmail}`} className="u-link text-sm">
+                  {bookingsEmail}
                 </a>
               </div>
             </div>
