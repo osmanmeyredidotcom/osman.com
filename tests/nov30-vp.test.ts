@@ -1,7 +1,8 @@
 /**
- * 30 November, VP's follow-ups: Bio back to its centred column (Bio only).
- * Source-level guards; the columns were measured in a browser at 1440 and
- * 390.
+ * 30 November, VP's follow-ups: Bio back to its centred column (Bio only);
+ * the June's Night date on the tagline's line. Source-level guards; the
+ * layouts were measured in a browser (June's Night from 1024 to 2560px,
+ * Bio at 1440 and 390).
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -9,6 +10,18 @@ import { describe, expect, it } from "vitest";
 import { BIO_COLUMN, READING_COLUMN } from "@/components/public/BioTemplate";
 
 const read = (file: string) => readFileSync(path.join(process.cwd(), file), "utf8");
+
+describe("June’s Night date on the tagline's line (VP 30-11)", () => {
+  const source = read("src/components/public/JunesNight.tsx");
+
+  it("starts the date block in the tagline's row from lg, on the tagline's baseline", () => {
+    expect(source).toContain(
+      'className="jn-when mt-8 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-start lg:pt-[calc(1rem_+_5px)]"'
+    );
+    expect(source).toMatch(/font-display mt-4 text-2xl leading-snug text-ink-soft sm:text-3xl lg:col-start-1 lg:row-start-3/);
+    expect(source).not.toContain("lg:row-span-2");
+  });
+});
 
 describe("Bio column (VP 30-11: rollback, Bio only)", () => {
   it("is the centred 672px column of 16-11 on both Bio sections", () => {
