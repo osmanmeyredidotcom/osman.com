@@ -17,7 +17,7 @@ export const MEDIA_IMAGE_SIZES: Readonly<Record<string, { width: number; height:
 
 /** The site path of an image hosted with the site, also when the Studio
  *  holds it as a full link to the live site. */
-function sitePath(src: string): string {
+export function sitePath(src: string): string {
   const own = /^https?:\/\/(?:www\.)?osmanmeyredi\.com(\/[^?#]*)/i.exec(src);
   return own ? own[1] : src;
 }
