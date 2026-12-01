@@ -112,9 +112,13 @@ export default async function MusicLibraryPage() {
           (40px either side of the section line) instead of about 210px.
           Without tracks there is nothing below, so the opening keeps its
           old closing space above the footer. */}
-      <section
-        className={`pt-14 sm:pt-16 ${playable.length > 0 ? "pb-10" : "pb-20 sm:pb-28"}`}
-      >
+      {/* 1-12 (VP: "add some padding above Every track is composed … create
+          a distinct separation and gap between these, it feels very
+          claustrophobic"): the title block ends with the other service
+          pages' title spacing (40 / 48px), then a hairline across the page
+          and 64 / 80px (the sections' own padding) before the opening
+          statement. Was 40px with no line. */}
+      <section className="pt-14 pb-10 sm:pt-16 sm:pb-12">
         <Container wide>
           <Reveal variant="text">
             <p className="eyebrow">Services</p>
@@ -125,10 +129,16 @@ export default async function MusicLibraryPage() {
               {sv("scores.subtitle")}
             </p>
           </Reveal>
+        </Container>
+      </section>
+      <section
+        className={`border-t border-line pt-16 sm:pt-20 ${playable.length > 0 ? "pb-10" : "pb-20 sm:pb-28"}`}
+      >
+        <Container wide>
           <Reveal variant="text" delay={80}>
             <CopyText
               value={c("intro")}
-              className={`font-display mt-10 ${READING_COLUMN} text-2xl leading-snug text-ink sm:text-3xl`}
+              className={`font-display ${READING_COLUMN} text-2xl leading-snug text-ink sm:text-3xl`}
             />
           </Reveal>
           <Reveal variant="text" delay={120}>
