@@ -1,7 +1,7 @@
 /**
  * 30 November, VP's follow-ups: the homepage hero zoomed until the artist
  * line meets the jacket; Bio back to its centred column (Bio only); the
- * June's Night date on the tagline's line. Source-level guards; the
+ * June's Night date in the box beside the name. Source-level guards; the
  * layouts were measured in a browser (hero at 31 widths from 1024 to
  * 3440px, June's Night from 1024 to 2560px, Bio at 1440 and 390).
  */
@@ -71,15 +71,14 @@ describe("homepage hero zoom (VP 30-11)", () => {
   });
 });
 
-describe("June’s Night date on the tagline's line (VP 30-11)", () => {
+describe("June’s Night date in the box beside the name (VP 30-11, 1-12)", () => {
   const source = read("src/components/public/JunesNight.tsx");
 
-  it("starts the date block in the tagline's row from lg, on the tagline's baseline", () => {
+  it("spans the name's and the tagline's rows from lg and ends on the tagline's baseline", () => {
     expect(source).toContain(
-      'className="jn-when mt-8 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-start lg:pt-[calc(1rem_+_5px)]"'
+      'className="jn-when mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-end lg:pb-px"'
     );
     expect(source).toMatch(/font-display mt-4 text-2xl leading-snug text-ink-soft sm:text-3xl lg:col-start-1 lg:row-start-3/);
-    expect(source).not.toContain("lg:row-span-2");
   });
 });
 

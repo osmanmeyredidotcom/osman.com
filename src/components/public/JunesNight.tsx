@@ -86,9 +86,15 @@ export async function JunesNightHighlight({
   // baseline to the tagline's when both lines start at the same height:
   // 1.875rem against 1.5rem, both .font-display at line-height 1.04, which
   // is 5px (measured in the browser: the two baselines are equal from 1024
-  // to 2560px). Place and tickets stay right under the date, so from lg the
-  // right column runs about 50px lower and the divider follows it. No size
-  // changes, and phones and tablets keep the stacked order.
+  // to 2560px).
+  // 1-12 (VP's sketch, "align june's night like this in the box"): the
+  // block sits in the box beside the name and ends on the tagline's line.
+  // It spans the name's and the tagline's rows, sits at their bottom, and
+  // its last line (the tickets) shares the tagline's baseline: the bottom
+  // padding is the gap under the tagline's baseline minus the gap under the
+  // tickets' (measured in the browser). The divider is back where it was
+  // before 30-11. No size changes; phones and tablets keep the stacked
+  // order.
   return (
     <div className={`jn-frame jn-panel ${className}`}>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12">
@@ -102,7 +108,7 @@ export async function JunesNightHighlight({
           {c("tagline")}
         </p>
         <div
-          className="jn-when mt-8 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-start lg:pt-[calc(1rem_+_5px)]"
+          className="jn-when mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-end lg:pb-px"
         >
           <p className="font-display text-2xl leading-snug">{c("date")}</p>
           <p className="tabular mt-2 text-sm tracking-[0.14em] text-ink-soft uppercase">
