@@ -87,14 +87,17 @@ export async function JunesNightHighlight({
   // 1.875rem against 1.5rem, both .font-display at line-height 1.04, which
   // is 5px (measured in the browser: the two baselines are equal from 1024
   // to 2560px).
-  // 1-12 (VP's sketch, "align june's night like this in the box"): the
-  // block sits in the box beside the name and ends on the tagline's line.
-  // It spans the name's and the tagline's rows, sits at their bottom, and
-  // its last line (the tickets) shares the tagline's baseline: the bottom
-  // padding is the gap under the tagline's baseline minus the gap under the
-  // tickets' (measured in the browser). The divider is back where it was
-  // before 30-11. No size changes; phones and tablets keep the stacked
-  // order.
+  // 1-12 (VP's sketch, "align june's night like this in the box", then
+  // "section is not in the box like i told you"): the block fills the box
+  // beside the name. It spans the name's and the tagline's rows: "Friday
+  // 2 June 2028" starts on the cap line of JUNE'S NIGHT and the tickets
+  // line sits on the tagline's baseline, the place line between them
+  // (flex column, space between). The top padding is the name's cap-line
+  // offset (0.09em of the name size; the block borrows NAME_SIZE for the
+  // em) less the date's (3px); the bottom padding 1px. Measured from 1024
+  // to 2560px: cap lines within 0.6px, baselines within 0.2px. The divider
+  // stays where it was before 30-11. No size changes; phones and tablets
+  // keep the stacked order.
   return (
     <div className={`jn-frame jn-panel ${className}`}>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12">
@@ -108,7 +111,7 @@ export async function JunesNightHighlight({
           {c("tagline")}
         </p>
         <div
-          className="jn-when mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-end lg:pb-px"
+          className={`jn-when mt-8 ${NAME_SIZE} lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:flex lg:flex-col lg:justify-between lg:self-stretch lg:pt-[calc(0.09em_-_3px)] lg:pb-px`}
         >
           <p className="font-display text-2xl leading-snug">{c("date")}</p>
           <p className="tabular mt-2 text-sm tracking-[0.14em] text-ink-soft uppercase">
