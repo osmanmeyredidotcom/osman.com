@@ -3,8 +3,7 @@ import { JUNES_NIGHT, junesNightIcsDataUrl, junesNightIsUpcoming } from "@/data/
 import { CopyText } from "@/components/public/CopyText";
 import { TrackedLink } from "@/components/public/TrackedLink";
 
-/** The name's size in the panel at each breakpoint. The date block borrows
- *  it so its em-based top padding follows the name (22-11, see below). */
+/** The name's size in the panel at each breakpoint. */
 const NAME_SIZE = "text-5xl sm:text-7xl lg:text-6xl xl:text-7xl";
 
 /**
@@ -78,13 +77,18 @@ export async function JunesNightHighlight({
   // 22-11 (VP: "the friday 2 june text is fine on x axis but adjust y axis
   // (height) in alignment to the big june's night text, dont increase the
   // font size just let it be aligned with it"): from lg the eyebrow, the
-  // name and the tagline are the grid's first three rows, and the date
-  // block starts in the name's row with the date's line centred on the
-  // name's line. The block borrows the name's font size (NAME_SIZE), so its
-  // top padding, half of the name's line (0.92em, .display-caps) minus the
-  // date's line (1.04 × 1.5rem, .font-display at text-2xl), follows the
-  // name at every breakpoint. Place and tickets stay right under the date;
-  // no size changes, and phones and tablets keep the stacked order.
+  // name and the tagline are the grid's first three rows; the date block
+  // started in the name's row with the date's line centred on the name's.
+  // 30-11 (VP: "move the friday 2 june section to a bit low, try to align it
+  // to A not so ordinary concert part"): the block now starts in the
+  // tagline's row and the date sits on the tagline's baseline. Its top
+  // padding is the tagline's margin (1rem) plus the drop from the date's
+  // baseline to the tagline's when both lines start at the same height:
+  // 1.875rem against 1.5rem, both .font-display at line-height 1.04, which
+  // is 5px (measured in the browser: the two baselines are equal from 1024
+  // to 2560px). Place and tickets stay right under the date, so from lg the
+  // right column runs about 50px lower and the divider follows it. No size
+  // changes, and phones and tablets keep the stacked order.
   return (
     <div className={`jn-frame jn-panel ${className}`}>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12">
@@ -98,7 +102,7 @@ export async function JunesNightHighlight({
           {c("tagline")}
         </p>
         <div
-          className={`jn-when mt-8 ${NAME_SIZE} lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-start lg:pt-[calc((0.92em_-_1.56rem)/2)]`}
+          className="jn-when mt-8 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-start lg:pt-[calc(1rem_+_5px)]"
         >
           <p className="font-display text-2xl leading-snug">{c("date")}</p>
           <p className="tabular mt-2 text-sm tracking-[0.14em] text-ink-soft uppercase">

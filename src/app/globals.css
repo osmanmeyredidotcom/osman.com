@@ -2405,6 +2405,67 @@ html[data-menu-open="true"] .site-header[data-scrolled="true"] {
     max-width: min(57.5vw - 32px, 7.5vw + 544px);
   }
 }
+/* 30-11: with the NDSM photograph zoomed from 1024px (below), the artist
+   line is meant to reach the jacket, so it no longer stops short of it and
+   stays on one line at every desktop width (the cap above wrapped it
+   between about 2150 and 2250px). Tablets keep the cap. */
+@media (min-width: 1024px) {
+  .hero-meta-zoom {
+    max-width: none;
+  }
+}
+
+/* ---- Home hero zoom (30-11) ----
+   VP: "can you zoom in the hero image enough that the music director text
+   touches the jacket. like or of director should be on the jacket".
+   Below 1024px the photo fills its 16:9 box exactly as before (the 1920 ×
+   1080 crop). From 1024px it is the wide crop (src/data/home-hero.ts),
+   shown 1.2× larger than the box:
+   - height 120% of the box; width 1.2 × 4344 / 3984 = 130.843% of it, the
+     wide crop's own proportions, so nothing is stretched;
+   - top −1.074% (−0.2 × 5.37%, where his curls start), so the space above
+     his hair stays as VP set it on 5-11 and the zoom grows down and left;
+   - left: placed so the jacket's left edge, at the height of the artist
+     line's capitals, falls in the gap between the T and the O of DIRECTOR:
+     OR sits on the jacket, the rest of the line on the wall. The line
+     follows its fluid size (growing from 1100px, at its largest from
+     2200px) and the Container (centred from 1152px), so the offset is a
+     straight line in the width between those points. Measured in the
+     browser at 31 widths from 1024 to 3440px: within 3px everywhere.
+   The frame's bottom edge moves up (original y 2077), never down to the
+   zip pull (2515); the right edge stays on the wall beside his shoulder. */
+.hero-photo-zoom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 1024px) {
+  .hero-photo-zoom {
+    inset: auto;
+    top: -1.074%;
+    left: calc(-73.348% + 534.95px);
+    width: 130.843%;
+    max-width: none;
+    height: 120%;
+  }
+}
+@media (min-width: 1100px) {
+  .hero-photo-zoom {
+    left: calc(-54.931% + 332.72px);
+  }
+}
+@media (min-width: 1152px) {
+  .hero-photo-zoom {
+    left: calc(-8.163% - 205.23px);
+  }
+}
+@media (min-width: 2200px) {
+  .hero-photo-zoom {
+    left: calc(-22.999% + 123.57px);
+  }
+}
 
 /* ---- Intro movie reveal (22-10 item 4) ----
    althome's HeroEntry choreography as CSS keyframes, with the OM monogram

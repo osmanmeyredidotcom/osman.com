@@ -116,11 +116,11 @@ describe("homepage strip (N19-01)", () => {
 });
 
 describe("reading column (N19-04/05)", () => {
-  it("runs the container's full width on Bio, the Bio-template pages and Custom Music (VP, 22-11)", () => {
+  it("runs the container's full width on the Bio-template pages and Custom Music (VP, 22-11; Bio is centred again since 30-11)", () => {
     expect(READING_COLUMN).toBe("max-w-none");
-    expect(read("src/components/public/BioTemplate.tsx")).toContain(
-      "<div className={READING_COLUMN}>{children}</div>"
-    );
+    const tpl = read("src/components/public/BioTemplate.tsx");
+    expect(tpl).toContain("column = READING_COLUMN,");
+    expect(tpl).toContain("<div className={column}>{children}</div>");
     expect(read("src/app/(public)/services/music-library/page.tsx")).toContain("READING_COLUMN");
   });
 });
@@ -209,15 +209,12 @@ describe("Shows (N19-09/10/11)", () => {
   });
 });
 
-describe("June’s Night date beside the name (VP, 22-11)", () => {
+describe("June’s Night date beside the name (VP, 22-11; on the tagline's line since 30-11, tests/nov30-vp.test.ts)", () => {
   const source = read("src/components/public/JunesNight.tsx");
 
-  it("starts the date block in the name's row from lg, centred on the name's line", () => {
+  it("keeps the name's size and its row from lg", () => {
     expect(source).toContain('const NAME_SIZE = "text-5xl sm:text-7xl lg:text-6xl xl:text-7xl";');
     expect(source).toMatch(/display-caps leading-\[0\.95\] \$\{NAME_SIZE\} lg:col-start-1 lg:row-start-2/);
-    expect(source).toMatch(
-      /jn-when mt-8 \$\{NAME_SIZE\} lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-start lg:pt-\[calc\(\(0\.92em_-_1\.56rem\)\/2\)\]/
-    );
   });
 
   it("keeps the date's size", () => {

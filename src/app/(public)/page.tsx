@@ -20,6 +20,7 @@ import { junesNightIsUpcoming } from "@/data/junes-night";
 import { Reveal } from "@/components/motion/Reveal";
 import { RecordShelfCarousel } from "@/components/public/RecordShelfCarousel";
 import { homepageReleases } from "@/lib/releaseOrder";
+import { heroWideSource } from "@/data/home-hero";
 
 export const dynamic = "force-dynamic";
 
@@ -62,6 +63,9 @@ export default async function HomePage() {
       getPageCopy("home"),
       getStoredCopy(),
     ]);
+
+  // The hero's desktop crop, when the hero is the NDSM photograph (30-11).
+  const heroWide = heroWideSource(c("hero.image"));
 
   // Homepage gallery: Studio slot overrides merged over the approved set
   // (Pages → Homepage gallery). An emptied src hides that slot.
@@ -182,7 +186,11 @@ export default async function HomePage() {
               (20 to 44px). Same left edge and sizes. */}
           <div className="hero-foot md:absolute md:inset-x-0 md:bottom-0 md:z-10">
             <Container wide>
-              <div className="hero-meta-in hero-meta grid pt-10 pb-8 sm:pt-12 md:pt-28 md:pb-[clamp(40px,6vw,104px)]">
+              <div
+                className={`hero-meta-in hero-meta grid pt-10 pb-8 sm:pt-12 md:pt-28 md:pb-[clamp(40px,6vw,104px)] ${
+                  heroWide ? "hero-meta-zoom" : ""
+                }`}
+              >
                 {/* Keynote slide 2 exact role wording, dots between roles. */}
                 <p className="eyebrow hero-roles leading-relaxed">{c("roles")}</p>
                 <div className="hero-actions flex flex-wrap items-center">
@@ -215,18 +223,41 @@ export default async function HomePage() {
               It supersedes the client-supplied performance photograph
               (Aditya, 11-09-2026), which stays on the gigs backdrop and as
               the default share image. Studio: Pages → Home → Hero image. */}
+          {/* 30-11 (VP: "zoom in the hero image enough that the music
+              director text touches the jacket. like or of director should
+              be on the jacket"): from 1024px the NDSM photograph comes from
+              its wider, sharper crop (HERO_NDSM_WIDE) and is zoomed 1.2× so
+              the jacket's left edge meets the O of DIRECTOR at every width
+              (.hero-photo-zoom). Phones and tablets keep the 1920 × 1080
+              crop unchanged. The box clips its photo itself, so the zoom
+              never spills out, with or without motion. Any other Studio
+              hero image shows full-frame as before. */}
           <div className="hero-image-mask">
             <div className="hero-image-inner">
               <div className="hero-ambient">
-                <div className="relative" style={{ aspectRatio: "1920 / 1080" }}>
-                  <Image
-                    src={c("hero.image")}
-                    alt={c("hero.imageAlt")}
-                    fill
-                    priority
-                    sizes="100vw"
-                    className="object-cover"
-                  />
+                <div className="relative overflow-hidden" style={{ aspectRatio: "1920 / 1080" }}>
+                  {heroWide ? (
+                    <picture>
+                      <source media="(min-width: 1024px)" srcSet={heroWide} />
+                      <img
+                        src={c("hero.image")}
+                        alt={c("hero.imageAlt")}
+                        fetchPriority="high"
+                        loading="eager"
+                        decoding="async"
+                        className="hero-photo-zoom"
+                      />
+                    </picture>
+                  ) : (
+                    <Image
+                      src={c("hero.image")}
+                      alt={c("hero.imageAlt")}
+                      fill
+                      priority
+                      sizes="100vw"
+                      className="object-cover"
+                    />
+                  )}
                 </div>
               </div>
             </div>

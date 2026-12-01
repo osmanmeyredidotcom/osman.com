@@ -38,7 +38,7 @@ describe("homepage hero text", () => {
     expect(rule(".hero-link")).toContain("clamp(0.875rem");
   });
 
-  it("keeps the block left of the jacket on md+", () => {
+  it("keeps the block left of the jacket on tablets (from 1024px the zoomed NDSM hero lets it reach the jacket, 30-11)", () => {
     expect(css).toMatch(/\.hero-meta\s*\{\s*max-width:\s*min\(57\.5vw - 32px, 7\.5vw \+ 544px\)/);
   });
 });

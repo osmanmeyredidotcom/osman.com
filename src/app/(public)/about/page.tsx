@@ -7,6 +7,7 @@ import { CopyText, splitCopy } from "@/components/public/CopyText";
 import { ReadMore } from "@/components/public/ReadMore";
 import { PageBanner } from "@/components/public/PageBanner";
 import {
+  BIO_COLUMN,
   BioSection,
   ChapterHeading,
   LeadCopy,
@@ -109,14 +110,18 @@ export default async function AboutPage() {
       {/* Agency introduction — the opening statement in the story column.
           4-11: two paragraphs, a paragraph's space apart. 4-11 feedback
           (N04-14, "really heavy"): the lead is Archivo 500 at 28px (was 620
-          at 30px), the shared .tpl-lead. */}
-      <BioSection>
+          at 30px), the shared .tpl-lead. 30-11 (VP: "rollback the bio page
+          to the after you reduced the font size/removed boldness from this
+          text and the alignment was in the middle … do it for bio page
+          ONLY"): both sections use BIO_COLUMN, the centred 672px column of
+          16-11; the other template pages keep the full-width column. */}
+      <BioSection column={BIO_COLUMN}>
         <LeadCopy value={c("intro")} />
       </BioSection>
 
       {/* The story — one continuous single column with Jolene's headings.
           Chapters 1–3 are open; 4–9 are one tap away and fully in the DOM. */}
-      <BioSection divider>
+      <BioSection divider column={BIO_COLUMN}>
         {VISIBLE_CHAPTERS.map((ch) => (
           <Chapter
             key={ch}
