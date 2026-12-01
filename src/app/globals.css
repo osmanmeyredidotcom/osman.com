@@ -426,7 +426,12 @@ body {
    is right-aligned on the right of the page again, as the client knew it
    before 18-11, with the right side of the photo dimmed behind it. The
    4-11 move to column 8 with left-aligned rows and the 16-11 move to the
-   page's left edge are both undone. Phones keep left-aligned rows. */
+   page's left edge are both undone. Phones keep left-aligned rows.
+   1-12 (VP: "move the dates below the heading Upcoming collaboration gigs
+   and make them aligned with each other"): the wall sits under the
+   heading on the page's left edge again, every row left-aligned on that
+   edge (date, title, place), at every width. The hover photo preview
+   moves to the right-hand side, the open space now. */
 .agenda-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -443,7 +448,6 @@ body {
     grid-template-columns: 1fr;
     gap: 3.6rem;
     width: min(58%, 44rem);
-    margin-left: auto;
   }
 }
 .agenda-item {
@@ -460,7 +464,6 @@ body {
 @media (min-width: 768px) {
   .agenda-row {
     display: block;
-    text-align: right;
   }
 }
 .agenda-date {
@@ -617,7 +620,7 @@ a.agenda-row:focus-visible .agenda-venue {
   .agenda-preview {
     display: block;
     position: fixed;
-    left: 6vw;
+    right: 6vw;
     top: 50%;
     z-index: 30;
     width: min(30vw, 460px);
@@ -2205,16 +2208,8 @@ html[data-menu-open="true"] .site-header[data-scrolled="true"] {
   padding-top: 1.5rem;
 }
 /* 2-11 (VP): on the gigs wall the Past gigs toggle lines up with the dates
-   above it: on the right edge from 768px, where the wall is right-aligned
-   (again since 19-11, N19-10), and on the left below, where the rows are
-   left-aligned. Every other Read more keeps its place. */
-@media (min-width: 768px) {
-  .readmore-wall > .readmore-summary {
-    display: flex;
-    width: fit-content;
-    margin-left: auto;
-  }
-}
+   above it. Since 1-12 the dates sit on the left edge at every width, so
+   the toggle stays on the left with them, where every Read more sits. */
 @supports (interpolate-size: allow-keywords) {
   .readmore {
     interpolate-size: allow-keywords;

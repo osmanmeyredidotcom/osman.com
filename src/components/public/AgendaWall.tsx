@@ -9,7 +9,8 @@ import Image from "next/image";
  *
  * Composition follows the live Black Star agenda (inspected 07-09-2026):
  * oversized DD/MM/YYYY dates, venue line in grey beneath, city smaller,
- * right-aligned blocks on a dark wall, future events bright, past events
+ * blocks on a dark wall (left-aligned under the heading since 1-12),
+ * future events bright, past events
  * muted and ticked off (25-09-2026: a checked box instead of the
  * strike-through; cancelled nights keep the strike), no cards, no buttons —
  * the event itself is the interactive object. The live reference currently

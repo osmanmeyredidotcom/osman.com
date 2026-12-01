@@ -191,10 +191,11 @@ describe("Shows (N19-09/10/11)", () => {
     expect(page).not.toContain("Links are in");
   });
 
-  it("puts the gigs wall back on the right, right-aligned, from 768px", () => {
+  it("puts the gigs wall under the heading, left-aligned (19-11 right side undone by VP, 1-12)", () => {
     const css = read("src/app/globals.css");
-    expect(css).toMatch(/\.agenda-row \{\s*display: block;\s*text-align: right;/);
-    expect(css).toMatch(/width: min\(58%, 44rem\);\s*margin-left: auto;/);
+    expect(css).toMatch(/\.agenda-row \{\s*display: block;\s*\}/);
+    expect(css).toMatch(/width: min\(58%, 44rem\);\s*\}/);
+    expect(css).not.toContain("text-align: right;\n  }\n}\n.agenda-date");
     expect(read("src/app/(public)/shows/gigs/page.tsx")).toContain("readmore readmore-wall");
   });
 

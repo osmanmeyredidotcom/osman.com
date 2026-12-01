@@ -101,7 +101,11 @@ export default async function UpcomingGigsPage() {
             </p>
           </Reveal>
 
-          <div className="mt-16 sm:mt-24">
+          {/* 1-12 (VP: "move the dates below the heading Upcoming
+              collaboration gigs and make them aligned with each other"):
+              the dates follow the heading on its left edge, 48 / 64px under
+              the line (was 64 / 96px, on the right). */}
+          <div className="mt-12 sm:mt-16">
             {upcomingRows.length > 0 ? (
               <Reveal variant="card" delay={100}>
                 <AgendaWall rows={upcomingRows} />
@@ -120,8 +124,8 @@ export default async function UpcomingGigsPage() {
               archive). The liked red completed-gig tick is kept: it draws in
               once when a row first becomes visible and stays drawn.
               2-11 (VP): the Past gigs toggle lines up with the dates above
-              it (readmore-wall): the right edge from 768px, as again since
-              19-11 (N19-10). */}
+              it (readmore-wall); since 1-12 that is the left edge, under
+              the heading. */}
           {pastRows.length > 0 && (
             <div className="mt-20 border-t border-line pt-8">
               <details className="readmore readmore-wall">
