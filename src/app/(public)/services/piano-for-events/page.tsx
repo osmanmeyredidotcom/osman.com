@@ -7,6 +7,7 @@ import { VideoEmbed } from "@/components/public/VideoEmbed";
 import { PageBanner } from "@/components/public/PageBanner";
 import {
   BioSection,
+  READING_COLUMN,
   BodyCopy,
   ChapterHeading,
   LeadCopy,
@@ -70,7 +71,11 @@ export default async function PianoForEventsPage() {
       />
 
       <section>
-        <TitleBand eyebrow="Services" title={sv("piano.title")} tags={c("strip")} />
+        <TitleBand
+          eyebrow="Services"
+          title={sv("piano.title")}
+          tags={c("strip")}
+        />
         {/* The supplied close-up is 3:2 with both hands across the middle:
             at the banner proportion the crop sits a little below the top so
             both hands and the keys stay in frame. Any other image keeps the
@@ -78,7 +83,9 @@ export default async function PianoForEventsPage() {
         <PageBanner
           src={c("image")}
           alt={c("imageAlt")}
-          imageClassName={c("image") === PIANO_BANNER ? "object-[50%_45%]" : undefined}
+          imageClassName={
+            c("image") === PIANO_BANNER ? "object-[50%_45%]" : undefined
+          }
         />
       </section>
 
@@ -87,15 +94,25 @@ export default async function PianoForEventsPage() {
       </BioSection>
 
       {/* The approved copy (one Studio field, three paragraphs), then the
-          listen chapter and the booking pill, as Bio's story closes. */}
-      <BioSection divider>
+          listen chapter and the booking pill, as Bio's story closes.
+          1-12 (VP: text in the centred column, "dont change any size of
+          images"): the section holds the video at its full width, so the
+          text, the chapter heading and the pill each sit in the centred
+          column. */}
+      <BioSection divider column="">
         <Reveal variant="text">
-          <BodyCopy value={c("body")} />
+          <div className={READING_COLUMN}>
+            <BodyCopy value={c("body")} />
+          </div>
         </Reveal>
 
         <section aria-labelledby="piano-listen" className="mt-14 sm:mt-16">
           <Reveal variant="text">
-            <ChapterHeading id="piano-listen">{c("listenHeading")}</ChapterHeading>
+            <div className={READING_COLUMN}>
+              <ChapterHeading id="piano-listen">
+                {c("listenHeading")}
+              </ChapterHeading>
+            </div>
           </Reveal>
           {/* 4-11: the video is on YouTube, shown as the site's
               click-to-play player (nothing from YouTube loads before the
@@ -106,7 +123,9 @@ export default async function PianoForEventsPage() {
               {c("listenVideo") ? (
                 <VideoEmbed
                   title={c("listenVideoTitle")}
-                  platform={/vimeo\.com/.test(c("listenVideo")) ? "vimeo" : "youtube"}
+                  platform={
+                    /vimeo\.com/.test(c("listenVideo")) ? "vimeo" : "youtube"
+                  }
                   videoUrl={c("listenVideo")}
                   thumbnailUrl={c("listenVideoPoster") || null}
                 />
@@ -117,19 +136,21 @@ export default async function PianoForEventsPage() {
           </Reveal>
         </section>
 
-        <TemplateCta>
-          <TrackedLink
-            href="/contact?type=LIVE_PIANO"
-            event="service_inquiry_click"
-            eventProps={{ service: "piano-for-events", position: "closing" }}
-            className="btn-pill"
-            data-cursor="BOOK"
-          >
-            {/* 22-10 round 2 (R2-2): the page-end pill carries the shared
-                bottom-CTA wording. */}
-            {c("ctaLabelClosing")}
-          </TrackedLink>
-        </TemplateCta>
+        <div className={READING_COLUMN}>
+          <TemplateCta>
+            <TrackedLink
+              href="/contact?type=LIVE_PIANO"
+              event="service_inquiry_click"
+              eventProps={{ service: "piano-for-events", position: "closing" }}
+              className="btn-pill"
+              data-cursor="BOOK"
+            >
+              {/* 22-10 round 2 (R2-2): the page-end pill carries the shared
+                  bottom-CTA wording. */}
+              {c("ctaLabelClosing")}
+            </TrackedLink>
+          </TemplateCta>
+        </div>
       </BioSection>
     </article>
   );

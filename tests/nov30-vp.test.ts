@@ -91,11 +91,22 @@ describe("Bio column (VP 30-11: rollback, Bio only)", () => {
     for (const s of sections) expect(s).toContain("column={BIO_COLUMN}");
   });
 
-  it("leaves the other template pages on the full-width column", () => {
-    expect(READING_COLUMN).toBe("max-w-none");
-    for (const p of ["services/concerts", "services/piano-for-events", "services/music-production", "services/music-library"]) {
-      expect(read(`src/app/(public)/${p}/page.tsx`)).not.toContain("BIO_COLUMN");
-    }
+  it("is every template page's text column since 1-12 (VP: services pages like Bio)", () => {
+    expect(READING_COLUMN).toBe(BIO_COLUMN);
+    const tpl = read("src/components/public/BioTemplate.tsx");
+    expect(tpl).toContain("column = READING_COLUMN,");
+    // the overview register, Custom Music's pill and note, ZAPPATiKA
+    expect(read("src/app/(public)/services/page.tsx")).toContain("border-b border-line ${READING_COLUMN}");
+    const library = read("src/app/(public)/services/music-library/page.tsx");
+    expect(library).toContain("mt-10 ${READING_COLUMN}");
+    expect(library).toContain("mt-6 ${READING_COLUMN} text-sm");
+    expect(read("src/components/public/CollaborationFeature.tsx")).toContain("<div className={READING_COLUMN}>");
+  });
+
+  it("keeps media at full width: the Live Piano video sits outside the text column", () => {
+    const piano = read("src/app/(public)/services/piano-for-events/page.tsx");
+    expect(piano).toContain('<BioSection divider column="">');
+    expect(piano.match(/<div className=\{READING_COLUMN\}>/g)).toHaveLength(3);
   });
 
   it("keeps the lighter, smaller intro of N04-14 (Archivo 500, 28px from 640px)", () => {

@@ -116,8 +116,8 @@ describe("homepage strip (N19-01)", () => {
 });
 
 describe("reading column (N19-04/05)", () => {
-  it("runs the container's full width on the Bio-template pages and Custom Music (VP, 22-11; Bio is centred again since 30-11)", () => {
-    expect(READING_COLUMN).toBe("max-w-none");
+  it("is shared by the Bio-template pages and Custom Music (full width 22-11; Bio's centred column again for all since 1-12)", () => {
+    expect(READING_COLUMN).toBe("mx-auto max-w-2xl");
     const tpl = read("src/components/public/BioTemplate.tsx");
     expect(tpl).toContain("column = READING_COLUMN,");
     expect(tpl).toContain("<div className={column}>{children}</div>");

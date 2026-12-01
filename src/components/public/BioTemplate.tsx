@@ -39,8 +39,8 @@ import { CopyText, splitCopy } from "@/components/public/CopyText";
  * Container wide, exactly as Bio stood on 16-11 (5e3d852), when N04-14 had
  * made the intro lighter and a little smaller (.tpl-lead, unchanged since).
  * The 16-11 left alignment and the 19-11 and 22-11 widenings are undone on
- * Bio only; Concerts, Live Piano, Music Production and Custom Music keep
- * READING_COLUMN.
+ * Bio only. Since 1-12 every template page uses this column for its text
+ * (READING_COLUMN below).
  */
 export const BIO_COLUMN = "mx-auto max-w-2xl";
 
@@ -52,13 +52,18 @@ export const BIO_COLUMN = "mx-auto max-w-2xl";
  * "apply that same width to all these inner pages"): first 672 → 864px.
  * 22-11 (VP: "the pages on this template … are looking very empty on the
  * right hand side, so you have to increase the width enough to not make it
- * look empty there"): no cap of its own any more, so the column runs the
- * page container's full content width (1088px on desktop, the edges of the
- * header's logo and menu button), with equal margins left and right. The
- * Concerts closing line stays on one line; the intro keeps its lighter
- * weight and size.
+ * look empty there"): no cap of its own any more (the container's full
+ * content width, 1088px on desktop).
+ * 1-12 (VP: "make every bit of content follow the same center-ish
+ * alignment in the services pages - services,concerts,live piano,music
+ * production,custom music for text like we did for bio page yesterday …
+ * dont change any size of images and other stuff. just apply it on text
+ * and highlighting red text section"): the column is Bio's again on every
+ * template page, the centred 42rem / 672px of BIO_COLUMN. Text sits in
+ * it; banners, the Live Piano video and the Custom Music players keep
+ * their full width (they opt out with column="" or sit outside it).
  */
-export const READING_COLUMN = "max-w-none";
+export const READING_COLUMN = BIO_COLUMN;
 
 export function TitleBand({
   eyebrow,
@@ -93,7 +98,8 @@ export function TitleBand({
 
 /** One block of the reading column, with Bio's padding; `divider` adds the
  *  hairline Bio draws between its intro and its story. `column` is
- *  READING_COLUMN everywhere except on Bio, which passes BIO_COLUMN. */
+ *  READING_COLUMN (the centred text column) unless a page passes "" to
+ *  hold full-width media and places its text in READING_COLUMN itself. */
 export function BioSection({
   children,
   divider = false,
