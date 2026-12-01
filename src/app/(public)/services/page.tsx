@@ -84,14 +84,15 @@ export default async function ServicesPage() {
           widens, the name moves 4px and the number fills with the red. */}
       {/* 1-12 (VP: "make every bit of content follow the same center-ish
           alignment in the services pages … like we did for bio page"): the
-          register sits in the template's centred text column (672px), the
-          number, name, line, text and Read more stacked in each row. */}
+          register sits in the template's centred text column (672px). Each
+          row keeps its parts and their places: number, name, line and text
+          on the left, Read more on the right. */}
       <Container wide>
         <div className={`mt-16 border-b border-line ${READING_COLUMN}`}>
           {services.map((service, i) => (
             <article key={service.slug} className="border-t border-line">
               <Reveal variant="card" delay={Math.min(i * 70, 210)}>
-                <div className="service-row py-12 sm:py-14">
+                <div className="service-row grid gap-6 py-12 sm:py-14 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-10">
                   <div className="flex items-start gap-6">
                     <p
                       aria-hidden="true"
@@ -122,25 +123,24 @@ export default async function ServicesPage() {
                       <p className="tabular mt-3 text-xs tracking-[0.14em] text-ink-faint uppercase">
                         {service.subtitle}
                       </p>
-                      <p className="mt-5 leading-relaxed text-ink-soft">
+                      <p className="mt-5 max-w-xl leading-relaxed text-ink-soft">
                         {service.intro}
                       </p>
-                      <p className="mt-6">
-                        <Link
-                          href={service.href}
-                          className="u-link text-sm hover:text-accent-strong"
-                          aria-label={`${service.cta}: ${service.title}`}
-                          data-cursor={
-                            service.slug === "concerts" ||
-                            service.slug === "piano"
-                              ? "BOOK"
-                              : "VIEW"
-                          }
-                        >
-                          {service.cta}
-                        </Link>
-                      </p>
                     </div>
+                  </div>
+                  <div className="md:self-center md:justify-self-end">
+                    <Link
+                      href={service.href}
+                      className="u-link text-sm hover:text-accent-strong"
+                      aria-label={`${service.cta}: ${service.title}`}
+                      data-cursor={
+                        service.slug === "concerts" || service.slug === "piano"
+                          ? "BOOK"
+                          : "VIEW"
+                      }
+                    >
+                      {service.cta}
+                    </Link>
                   </div>
                 </div>
               </Reveal>
