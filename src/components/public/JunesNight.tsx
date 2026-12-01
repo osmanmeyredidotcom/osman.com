@@ -88,16 +88,14 @@ export async function JunesNightHighlight({
   // is 5px (measured in the browser: the two baselines are equal from 1024
   // to 2560px).
   // 1-12 (VP's sketch, "align june's night like this in the box", then
-  // "section is not in the box like i told you"): the block fills the box
-  // beside the name. It spans the name's and the tagline's rows: "Friday
-  // 2 June 2028" starts on the cap line of JUNE'S NIGHT and the tickets
-  // line sits on the tagline's baseline, the place line between them
-  // (flex column, space between). The top padding is the name's cap-line
-  // offset (0.09em of the name size; the block borrows NAME_SIZE for the
-  // em) less the date's (3px); the bottom padding 1px. Measured from 1024
-  // to 2560px: cap lines within 0.6px, baselines within 0.2px. The divider
-  // stays where it was before 30-11. No size changes; phones and tablets
-  // keep the stacked order.
+  // "section is not in the box like i told you"): the block sits in the
+  // box beside the name. It spans the name's and the tagline's rows from
+  // the top: "Friday 2 June 2028" starts on the cap line of JUNE'S NIGHT
+  // (top padding 0.09em of the name size, the block borrowing NAME_SIZE
+  // for the em, less the date's own 3px; within 0.6px from 1024 to
+  // 2560px). The three lines keep their own spacing (VP: "make the gap as
+  // it was before"). The divider stays where it was before 30-11. No size
+  // changes; phones and tablets keep the stacked order.
   return (
     <div className={`jn-frame jn-panel ${className}`}>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12">
@@ -111,7 +109,7 @@ export async function JunesNightHighlight({
           {c("tagline")}
         </p>
         <div
-          className={`jn-when mt-8 ${NAME_SIZE} lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:flex lg:flex-col lg:justify-between lg:self-stretch lg:pt-[calc(0.09em_-_3px)] lg:pb-px`}
+          className={`jn-when mt-8 ${NAME_SIZE} lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-start lg:pt-[calc(0.09em_-_3px)]`}
         >
           <p className="font-display text-2xl leading-snug">{c("date")}</p>
           <p className="tabular mt-2 text-sm tracking-[0.14em] text-ink-soft uppercase">

@@ -74,9 +74,9 @@ describe("homepage hero zoom (VP 30-11)", () => {
 describe("June’s Night date in the box beside the name (VP 30-11, 1-12)", () => {
   const source = read("src/components/public/JunesNight.tsx");
 
-  it("fills the box beside the name from lg: date on the name's cap line, tickets on the tagline's baseline", () => {
+  it("sits in the box beside the name from lg: date on the name's cap line, lines at their own spacing", () => {
     expect(source).toContain(
-      "className={`jn-when mt-8 ${NAME_SIZE} lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:flex lg:flex-col lg:justify-between lg:self-stretch lg:pt-[calc(0.09em_-_3px)] lg:pb-px`}"
+      "className={`jn-when mt-8 ${NAME_SIZE} lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-start lg:pt-[calc(0.09em_-_3px)]`}"
     );
     expect(source).toMatch(/font-display mt-4 text-2xl leading-snug text-ink-soft sm:text-3xl lg:col-start-1 lg:row-start-3/);
   });
