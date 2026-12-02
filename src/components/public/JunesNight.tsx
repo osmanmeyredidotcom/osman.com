@@ -87,15 +87,15 @@ export async function JunesNightHighlight({
   // 1.875rem against 1.5rem, both .font-display at line-height 1.04, which
   // is 5px (measured in the browser: the two baselines are equal from 1024
   // to 2560px).
-  // 1-12 (VP's sketch, "align june's night like this in the box", then
-  // "section is not in the box like i told you"): the block sits in the
-  // box beside the name. It spans the name's and the tagline's rows from
-  // the top: "Friday 2 June 2028" starts on the cap line of JUNE'S NIGHT
-  // (top padding 0.09em of the name size, the block borrowing NAME_SIZE
-  // for the em, less the date's own 3px; within 0.6px from 1024 to
-  // 2560px). The three lines keep their own spacing (VP: "make the gap as
-  // it was before"). The divider stays where it was before 30-11. No size
-  // changes; phones and tablets keep the stacked order.
+  // 1-12 (VP's sketch, "align june's night like this in the box"): the
+  // block sat beside the name for a day.
+  // 2-12 (VP: "align the friday 2 june 2008 directly in line with text a
+  // not so ordinary concert"): back to the 30-11 placement. The block
+  // starts in the tagline's row and "Friday 2 June 2028" sits on the
+  // tagline's baseline: top padding 1rem (the tagline's margin) + 5px (the
+  // drop between a 1.875rem and a 1.5rem .font-display line). The three
+  // lines keep their own spacing; the divider follows the taller column.
+  // No size changes; phones and tablets keep the stacked order.
   return (
     <div className={`jn-frame jn-panel ${className}`}>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12">
@@ -109,7 +109,7 @@ export async function JunesNightHighlight({
           {c("tagline")}
         </p>
         <div
-          className={`jn-when mt-8 ${NAME_SIZE} lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-start lg:pt-[calc(0.09em_-_3px)]`}
+          className="jn-when mt-8 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-start lg:pt-[calc(1rem_+_5px)]"
         >
           <p className="font-display text-2xl leading-snug">{c("date")}</p>
           <p className="tabular mt-2 text-sm tracking-[0.14em] text-ink-soft uppercase">
