@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CollaborationRecord, ReleaseRecord } from "@/lib/types";
 import { Container } from "@/components/shared/Container";
+import { READING_COLUMN } from "@/components/public/BioTemplate";
 import { Reveal } from "@/components/motion/Reveal";
 import { Discography } from "./Discography";
 
@@ -38,7 +39,8 @@ export function CollaborationFeature({
     collaboration.heroImageCredit;
 
   const showCulturalNote =
-    collaboration.publicCulturalNote && collaboration.culturalNoteStatus === "VERIFIED";
+    collaboration.publicCulturalNote &&
+    collaboration.culturalNoteStatus === "VERIFIED";
 
   return (
     <article className="border-t border-line">
@@ -46,79 +48,93 @@ export function CollaborationFeature({
           (N04-21, "again, alignment"), no longer a centred narrow column; the
           band name in the site's heading style and its own letters
           (ZAPPATiKA), not capitals (N04-04). */}
+      {/* 1-12 (VP: "put this section in center, consistently aligning it
+          with the rest of the pages"): the whole block (name, details,
+          photo, text) sits in the site's centred 672px text column, as Bio
+          and the service pages do; the photo keeps its 672px width. */}
       <Container wide className="py-16 sm:py-20">
-        <Reveal variant="text">
-          {/* 12-10 feedback (P32-X302 "no section title"): the category
+        <div className={READING_COLUMN}>
+          <Reveal variant="text">
+            {/* 12-10 feedback (P32-X302 "no section title"): the category
               eyebrow is gone; the band name leads. */}
-          <h3 className="font-display text-4xl leading-tight sm:text-5xl">{collaboration.name}</h3>
-          <dl className="tabular mt-5 grid gap-x-10 gap-y-2 text-sm text-ink-soft sm:grid-cols-[auto_auto_auto] sm:justify-start">
-            {years && (
-              <div>
-                <dt className="text-xs tracking-[0.14em] text-ink-faint uppercase">Years</dt>
-                <dd className="mt-0.5">{years}</dd>
-              </div>
-            )}
-            {collaboration.role && (
-              <div>
-                <dt className="text-xs tracking-[0.14em] text-ink-faint uppercase">
-                  Osman&rsquo;s role
-                </dt>
-                <dd className="mt-0.5">{collaboration.role}</dd>
-              </div>
-            )}
-            {collaboration.collaborators && (
-              <div>
-                <dt className="text-xs tracking-[0.14em] text-ink-faint uppercase">
-                  Musicians
-                </dt>
-                <dd className="mt-0.5 max-w-md">{collaboration.collaborators}</dd>
-              </div>
-            )}
-          </dl>
-        </Reveal>
-
-        {showImage && (
-          <Reveal variant="mask" delay={100} className="mt-10">
-            <figure className="m-0 max-w-2xl">
-              <div className="media-zoom border border-line">
-                <Image
-                  src={collaboration.heroImageUrl as string}
-                  alt={collaboration.heroImageAlt ?? collaboration.name}
-                  width={1200}
-                  height={800}
-                  sizes="(min-width: 768px) 42rem, 92vw"
-                  className="h-auto w-full"
-                />
-              </div>
-              {/* Credit stays next to the image — never only in a legal page. */}
-              <figcaption className="tabular mt-2 text-xs tracking-[0.12em] text-ink-faint uppercase">
-                {collaboration.heroImageCredit}
-              </figcaption>
-            </figure>
+            <h3 className="font-display text-4xl leading-tight sm:text-5xl">
+              {collaboration.name}
+            </h3>
+            <dl className="tabular mt-5 grid gap-x-10 gap-y-2 text-sm text-ink-soft sm:grid-cols-[auto_auto_auto] sm:justify-start">
+              {years && (
+                <div>
+                  <dt className="text-xs tracking-[0.14em] text-ink-faint uppercase">
+                    Years
+                  </dt>
+                  <dd className="mt-0.5">{years}</dd>
+                </div>
+              )}
+              {collaboration.role && (
+                <div>
+                  <dt className="text-xs tracking-[0.14em] text-ink-faint uppercase">
+                    Osman&rsquo;s role
+                  </dt>
+                  <dd className="mt-0.5">{collaboration.role}</dd>
+                </div>
+              )}
+              {collaboration.collaborators && (
+                <div>
+                  <dt className="text-xs tracking-[0.14em] text-ink-faint uppercase">
+                    Musicians
+                  </dt>
+                  <dd className="mt-0.5 max-w-md">
+                    {collaboration.collaborators}
+                  </dd>
+                </div>
+              )}
+            </dl>
           </Reveal>
-        )}
 
-        {(collaboration.longDescription || collaboration.shortDescription) && (
-          <Reveal variant="text" delay={120}>
-            <p className="mt-10 max-w-2xl leading-relaxed text-ink">
-              {collaboration.longDescription ?? collaboration.shortDescription}
-            </p>
-          </Reveal>
-        )}
+          {showImage && (
+            <Reveal variant="mask" delay={100} className="mt-10">
+              <figure className="m-0 max-w-2xl">
+                <div className="media-zoom border border-line">
+                  <Image
+                    src={collaboration.heroImageUrl as string}
+                    alt={collaboration.heroImageAlt ?? collaboration.name}
+                    width={1200}
+                    height={800}
+                    sizes="(min-width: 768px) 42rem, 92vw"
+                    className="h-auto w-full"
+                  />
+                </div>
+                {/* Credit stays next to the image — never only in a legal page. */}
+                <figcaption className="tabular mt-2 text-xs tracking-[0.12em] text-ink-faint uppercase">
+                  {collaboration.heroImageCredit}
+                </figcaption>
+              </figure>
+            </Reveal>
+          )}
 
-        {/* 12-10 feedback (P32-X300): the "elsewhere" outbound link is
+          {(collaboration.longDescription ||
+            collaboration.shortDescription) && (
+            <Reveal variant="text" delay={120}>
+              <p className="mt-10 max-w-2xl leading-relaxed text-ink">
+                {collaboration.longDescription ??
+                  collaboration.shortDescription}
+              </p>
+            </Reveal>
+          )}
+
+          {/* 12-10 feedback (P32-X300): the "elsewhere" outbound link is
             removed; the stored externalUrl stays in the Studio untouched. */}
 
-        {showCulturalNote && (
-          <Reveal variant="text" delay={150}>
-            <div className="mt-10 max-w-2xl">
-              <p className="eyebrow">Cultural footnote</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                {collaboration.publicCulturalNote}
-              </p>
-            </div>
-          </Reveal>
-        )}
+          {showCulturalNote && (
+            <Reveal variant="text" delay={150}>
+              <div className="mt-10 max-w-2xl">
+                <p className="eyebrow">Cultural footnote</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                  {collaboration.publicCulturalNote}
+                </p>
+              </div>
+            </Reveal>
+          )}
+        </div>
       </Container>
 
       {releases.length > 0 && (

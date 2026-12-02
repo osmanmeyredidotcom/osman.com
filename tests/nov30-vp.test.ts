@@ -1,7 +1,7 @@
 /**
  * 30 November, VP's follow-ups: the homepage hero zoomed until the artist
  * line meets the jacket; Bio back to its centred column (Bio only); the
- * June's Night date on the tagline's line. Source-level guards; the
+ * June's Night date in the box beside the name. Source-level guards; the
  * layouts were measured in a browser (hero at 31 widths from 1024 to
  * 3440px, June's Night from 1024 to 2560px, Bio at 1440 and 390).
  */
@@ -71,15 +71,14 @@ describe("homepage hero zoom (VP 30-11)", () => {
   });
 });
 
-describe("June’s Night date on the tagline's line (VP 30-11)", () => {
+describe("June’s Night date in the box beside the name (VP 30-11, 1-12)", () => {
   const source = read("src/components/public/JunesNight.tsx");
 
-  it("starts the date block in the tagline's row from lg, on the tagline's baseline", () => {
+  it("sits in the box beside the name from lg: date on the name's cap line, lines at their own spacing", () => {
     expect(source).toContain(
-      'className="jn-when mt-8 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-start lg:pt-[calc(1rem_+_5px)]"'
+      "className={`jn-when mt-8 ${NAME_SIZE} lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0 lg:self-start lg:pt-[calc(0.09em_-_3px)]`}"
     );
     expect(source).toMatch(/font-display mt-4 text-2xl leading-snug text-ink-soft sm:text-3xl lg:col-start-1 lg:row-start-3/);
-    expect(source).not.toContain("lg:row-span-2");
   });
 });
 
@@ -92,11 +91,22 @@ describe("Bio column (VP 30-11: rollback, Bio only)", () => {
     for (const s of sections) expect(s).toContain("column={BIO_COLUMN}");
   });
 
-  it("leaves the other template pages on the full-width column", () => {
-    expect(READING_COLUMN).toBe("max-w-none");
-    for (const p of ["services/concerts", "services/piano-for-events", "services/music-production", "services/music-library"]) {
-      expect(read(`src/app/(public)/${p}/page.tsx`)).not.toContain("BIO_COLUMN");
-    }
+  it("is every template page's text column since 1-12 (VP: services pages like Bio)", () => {
+    expect(READING_COLUMN).toBe(BIO_COLUMN);
+    const tpl = read("src/components/public/BioTemplate.tsx");
+    expect(tpl).toContain("column = READING_COLUMN,");
+    // the overview register, Custom Music's pill and note, ZAPPATiKA
+    expect(read("src/app/(public)/services/page.tsx")).toContain("border-b border-line ${READING_COLUMN}");
+    const library = read("src/app/(public)/services/music-library/page.tsx");
+    expect(library).toContain("mt-10 ${READING_COLUMN}");
+    expect(library).toContain("mt-6 ${READING_COLUMN} text-sm");
+    expect(read("src/components/public/CollaborationFeature.tsx")).toContain("<div className={READING_COLUMN}>");
+  });
+
+  it("keeps media at full width: the Live Piano video sits outside the text column", () => {
+    const piano = read("src/app/(public)/services/piano-for-events/page.tsx");
+    expect(piano).toContain('<BioSection divider column="">');
+    expect(piano.match(/<div className=\{READING_COLUMN\}>/g)).toHaveLength(3);
   });
 
   it("keeps the lighter, smaller intro of N04-14 (Archivo 500, 28px from 640px)", () => {

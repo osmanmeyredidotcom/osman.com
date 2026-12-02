@@ -116,8 +116,8 @@ describe("homepage strip (N19-01)", () => {
 });
 
 describe("reading column (N19-04/05)", () => {
-  it("runs the container's full width on the Bio-template pages and Custom Music (VP, 22-11; Bio is centred again since 30-11)", () => {
-    expect(READING_COLUMN).toBe("max-w-none");
+  it("is shared by the Bio-template pages and Custom Music (full width 22-11; Bio's centred column again for all since 1-12)", () => {
+    expect(READING_COLUMN).toBe("mx-auto max-w-2xl");
     const tpl = read("src/components/public/BioTemplate.tsx");
     expect(tpl).toContain("column = READING_COLUMN,");
     expect(tpl).toContain("<div className={column}>{children}</div>");
@@ -155,8 +155,11 @@ describe("Custom Music (N19-07/08)", () => {
     // The opening starts where the other service pages' title bands do and
     // ends 40px under the pill; the examples text starts 40px under the
     // section line.
+    // 1-12: the title block and the opening are two sections, a hairline
+    // and 64 / 80px apart (VP: "it feels very claustrophobic").
+    expect(page).toContain('<section className="pt-14 pb-10 sm:pt-16 sm:pb-12">');
     expect(page).toContain(
-      'className={`pt-14 sm:pt-16 ${playable.length > 0 ? "pb-10" : "pb-20 sm:pb-28"}`}'
+      'className={`border-t border-line pt-16 sm:pt-20 ${playable.length > 0 ? "pb-10" : "pb-20 sm:pb-28"}`}'
     );
     expect(page).toContain('<section className="border-t border-line pt-10 pb-20 sm:pb-24">');
     expect(read("src/components/public/BioTemplate.tsx")).toContain('<p className="eyebrow pt-14 sm:pt-16">');
@@ -191,10 +194,11 @@ describe("Shows (N19-09/10/11)", () => {
     expect(page).not.toContain("Links are in");
   });
 
-  it("puts the gigs wall back on the right, right-aligned, from 768px", () => {
+  it("puts the gigs wall under the heading, left-aligned (19-11 right side undone by VP, 1-12)", () => {
     const css = read("src/app/globals.css");
-    expect(css).toMatch(/\.agenda-row \{\s*display: block;\s*text-align: right;/);
-    expect(css).toMatch(/width: min\(58%, 44rem\);\s*margin-left: auto;/);
+    expect(css).toMatch(/\.agenda-row \{\s*display: block;\s*\}/);
+    expect(css).toMatch(/width: min\(58%, 44rem\);\s*\}/);
+    expect(css).not.toContain("text-align: right;\n  }\n}\n.agenda-date");
     expect(read("src/app/(public)/shows/gigs/page.tsx")).toContain("readmore readmore-wall");
   });
 
