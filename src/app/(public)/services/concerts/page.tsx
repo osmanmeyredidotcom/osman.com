@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getPageCopy } from "@/server/copy";
 import { Reveal } from "@/components/motion/Reveal";
 import { CopyInline, CopyText } from "@/components/public/CopyText";
@@ -51,6 +50,12 @@ export async function generateMetadata(): Promise<Metadata> {
  * N04-04), and nothing hangs off the column (N04-21, "Don't leave the text
  * hanging").
  */
+/** The Concerts lead without the teaser's opening "BOOK OSMAN LIVE." (VP,
+ *  2-12, this page only). Any other wording in Studio shows as written. */
+function withoutBookLine(value: string): string {
+  return value.replace(/^\s*BOOK OSMAN LIVE\.\s*/i, "");
+}
+
 export default async function ConcertsServicePage() {
   const [c, sv] = await Promise.all([
     getPageCopy("service-concerts"),
@@ -82,20 +87,26 @@ export default async function ConcertsServicePage() {
       </section>
 
       {/* The approved booking statement (the services overview's teaser)
-          as the lead, and the way to the videos. */}
+          as the lead, then the booking pill.
+          2-12 (VP: "in this section remove the watch videos live
+          hyperlink, replace that with a get in touch button and also
+          remove book osman live text"): on this page the lead drops its
+          opening "BOOK OSMAN LIVE." (the Services overview keeps the full
+          teaser, from the same Studio field), and the Watch the live videos
+          link gives way to the page's Get in touch pill. */}
       <BioSection>
-        <LeadCopy value={sv("concerts.intro")} />
-        <Reveal variant="text">
-          <p className="mt-8">
-            <Link
-              href="/shows/live-videos"
-              data-cursor="WATCH"
-              className="u-link text-sm text-ink-soft hover:text-accent-strong"
-            >
-              Watch the live videos
-            </Link>
-          </p>
-        </Reveal>
+        <LeadCopy value={withoutBookLine(sv("concerts.intro"))} />
+        <TemplateCta>
+          <TrackedLink
+            href="/contact?type=CONCERTS_LIVE"
+            event="service_inquiry_click"
+            eventProps={{ service: "concerts", position: "lead" }}
+            className="btn-pill"
+            data-cursor="BOOK"
+          >
+            {c("ctaLabelClosing")}
+          </TrackedLink>
+        </TemplateCta>
       </BioSection>
 
       {/* The Show: every paragraph of the Studio field in full, a paragraph
@@ -120,10 +131,16 @@ export default async function ConcertsServicePage() {
 
       {/* Three ways to book a show — VP, 16-11: the options as the rows
           of the Services overview (outlined number, name, text, hairline
-          rows, the same arrival and hover). */}
-      <BioSection divider labelledBy="concerts-options">
+          rows, the same arrival and hover).
+          2-12 (VP: "for this 123 use the old left expanded width"): the
+          heading and the three rows keep the container's full width on the
+          page's left edge (x 176, 1088px at 1440), not the centred text
+          column the rest of the page uses since 1-12. */}
+      <BioSection divider labelledBy="concerts-options" column="">
         <Reveal variant="text">
-          <ChapterHeading id="concerts-options">{c("optionsHeading")}</ChapterHeading>
+          <ChapterHeading id="concerts-options">
+            {c("optionsHeading")}
+          </ChapterHeading>
         </Reveal>
         <div className="mt-10">
           <BookingOptions options={options} />
@@ -133,7 +150,10 @@ export default async function ConcertsServicePage() {
       {/* The closing statement and the one booking pill (Bio's CTA). */}
       <BioSection divider>
         <Reveal variant="text">
-          <CopyText value={c("statementLead")} className="tpl-lead text-ink-soft" />
+          <CopyText
+            value={c("statementLead")}
+            className="tpl-lead text-ink-soft"
+          />
           <p className="font-display mt-6 text-3xl leading-tight text-accent-strong sm:text-4xl">
             {c("statementEmphasis")}
           </p>

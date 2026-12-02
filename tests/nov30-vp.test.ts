@@ -96,10 +96,12 @@ describe("Bio column (VP 30-11: rollback, Bio only)", () => {
     const tpl = read("src/components/public/BioTemplate.tsx");
     expect(tpl).toContain("column = READING_COLUMN,");
     // the overview register, Custom Music's pill and note, ZAPPATiKA
-    expect(read("src/app/(public)/services/page.tsx")).toContain("border-b border-line ${READING_COLUMN}");
+    // 2-12: the overview register is back at the full width (VP)
+    expect(read("src/app/(public)/services/page.tsx")).not.toContain("READING_COLUMN");
     const library = read("src/app/(public)/services/music-library/page.tsx");
     expect(library).toContain("mt-10 ${READING_COLUMN}");
-    expect(library).toContain("mt-6 ${READING_COLUMN} text-sm");
+    // 2-12: the examples text sits on the players' left edge (VP)
+    expect(library).toContain('<p className="mt-6 max-w-2xl text-sm leading-relaxed text-ink-soft">');
     expect(read("src/components/public/CollaborationFeature.tsx")).toContain("<div className={READING_COLUMN}>");
   });
 
@@ -115,5 +117,21 @@ describe("Bio column (VP 30-11: rollback, Bio only)", () => {
     expect(lead).toContain("font-weight: 500;");
     expect(lead).toContain("font-size: 1.375rem;");
     expect(lead).toContain("font-size: 1.75rem;");
+  });
+});
+
+describe("Concerts lead and options (VP 2-12)", () => {
+  const page = read("src/app/(public)/services/concerts/page.tsx");
+
+  it("drops BOOK OSMAN LIVE from the lead on this page only, and swaps the videos link for the pill", () => {
+    expect(page).toContain('<LeadCopy value={withoutBookLine(sv("concerts.intro"))} />');
+    expect(page).toContain('eventProps={{ service: "concerts", position: "lead" }}');
+    expect(page).not.toContain(`href="/shows/live-videos"`);
+    // the Services overview keeps the full teaser
+    expect(read("src/app/(public)/services/page.tsx")).not.toContain("withoutBookLine");
+  });
+
+  it("keeps the three options at the old full width", () => {
+    expect(page).toContain('<BioSection divider labelledBy="concerts-options" column="">');
   });
 });
