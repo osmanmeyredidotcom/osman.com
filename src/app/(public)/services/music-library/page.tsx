@@ -190,12 +190,13 @@ export default async function MusicLibraryPage() {
         <section className="border-t border-line pt-10 pb-20 sm:pb-24">
           <Container wide>
             <Reveal variant="text">
-              <p className={`${READING_COLUMN} leading-relaxed text-ink-soft`}>
+              {/* 2-12 (VP: "left align this text with the section below"):
+                  the two lines start on the players' left edge, at the
+                  column's width (672px). */}
+              <p className="max-w-2xl leading-relaxed text-ink-soft">
                 <CopyInline value={c("examplesBody")} />
               </p>
-              <p
-                className={`mt-6 ${READING_COLUMN} text-sm leading-relaxed text-ink-soft`}
-              >
+              <p className="mt-6 max-w-2xl text-sm leading-relaxed text-ink-soft">
                 {c("previewNote")}
               </p>
             </Reveal>
