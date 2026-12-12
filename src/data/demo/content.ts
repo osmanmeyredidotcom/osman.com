@@ -334,6 +334,44 @@ export const demoVideos: LiveVideoRecord[] = [
  */
 export const demoReleases: ReleaseRecord[] = [
   {
+    // 12-12 (VP: "Add this as featured release on the website with the album
+    // art"): the single What the Fo, released 11-12-2026 (Spotify and Apple
+    // Music both list 2026-12-11; Apple: "℗ 2026 Meyredi Records", Dance).
+    // The links are the ones VP sent, the Extended Version that the client's
+    // "Links to What the Fo" sheet marks as recommended. Cover: the client's
+    // What_the_Fo_cover_v6_3000.jpg (Website/04. Music/Own Release), 1200px.
+    // No credits or catalogue number were supplied, so none are set. As the
+    // newest release it is the homepage's featured release by date.
+    id: "rel-what-the-fo",
+    slug: "what-the-fo",
+    title: "What the Fo",
+    releaseType: "SINGLE",
+    relationshipType: "OWN_RELEASE",
+    primaryArtistName: null,
+    osmanCredit: null,
+    labelName: "Meyredi Records",
+    catalogNumber: null,
+    artworkCredit: "Osman Meyredi: official single artwork",
+    rightsStatus: "VERIFIED",
+    sourceUrl: "https://open.spotify.com/track/7ugBLEmDqkoik36JmDy5KW",
+    collaborationSlug: null,
+    artworkUrl: "/images/releases/what-the-fo.jpg",
+    releaseDate: "2026-12-11",
+    year: 2026,
+    description: null,
+    credits: null,
+    spotifyUrl: "https://open.spotify.com/track/7ugBLEmDqkoik36JmDy5KW",
+    appleMusicUrl:
+      "https://music.apple.com/nl/album/what-the-fo-extended-version/6840632393?i=6840632394&l=en-GB",
+    youtubeUrl: "https://music.youtube.com/watch?v=tPTqysqAJ_4",
+    bandcampUrl: null,
+    otherUrl: null,
+    status: "PUBLISHED",
+    featured: true,
+    sortOrder: 0,
+    ...meta,
+  },
+  {
     id: "rel-dance-with-this-mess",
     slug: "dance-with-this-mess",
     title: "Dance With This Mess",
@@ -369,9 +407,9 @@ export const demoReleases: ReleaseRecord[] = [
     bandcampUrl: null,
     otherUrl: null,
     status: "PUBLISHED",
-    // 12-10 feedback (P03-X223): Dance With This Mess is the featured
-    // release on the homepage.
-    featured: true,
+    // 12-10 feedback (P03-X223): Dance With This Mess was the featured
+    // release on the homepage; since 12-12 What the Fo is (VP).
+    featured: false,
     sortOrder: 5,
     ...meta,
   },

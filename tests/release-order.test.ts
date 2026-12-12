@@ -11,6 +11,7 @@ describe("homepage records shelf order (31-10 brief §4)", () => {
     // 9-11: with Jolene's three added collaborations, in her overview's order
     // (Begin Again, dated 9 Aug 2019, before Highway Maintenance, 2019).
     expect(shelf).toEqual([
+      "What the Fo", // 12-12 (VP), released 11-12-2026
       "Dance With This Mess",
       "Falling for You",
       "Keep Your Eye on the Sparrow (Special 45 Version)",

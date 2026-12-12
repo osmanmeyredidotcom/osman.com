@@ -42,16 +42,18 @@ const published = demoReleases.filter(
 describe("homepage records (N19-03)", () => {
   it("features the newest release once and opens the shelf with the one before it", () => {
     const { featured, shelf } = homepageReleases(published);
-    expect(featured?.title).toBe("Dance With This Mess");
+    // 12-12 (VP): What the Fo is the newest release, so it is featured and
+    // Dance With This Mess opens the shelf.
+    expect(featured?.title).toBe("What the Fo");
     expect(shelf.map((r) => r.id)).not.toContain(featured?.id);
     expect(shelf).toHaveLength(HOME_SHELF_MAX);
     expect(HOME_SHELF_MAX).toBe(5);
     expect(shelf.map((r) => r.title)).toEqual([
+      "Dance With This Mess",
       "Falling for You",
       "Keep Your Eye on the Sparrow (Special 45 Version)",
       "L’omino",
       "Be Yourself",
-      "Begin Again",
     ]);
   });
 
@@ -78,7 +80,7 @@ describe("homepage records (N19-03)", () => {
 
   it("ignores the old Studio highlight flag", () => {
     const flaggedOld = published.map((r) => ({ ...r, featured: r.title === "Il Senso" }));
-    expect(homepageReleases(flaggedOld).featured?.title).toBe("Dance With This Mess");
+    expect(homepageReleases(flaggedOld).featured?.title).toBe("What the Fo");
   });
 });
 
