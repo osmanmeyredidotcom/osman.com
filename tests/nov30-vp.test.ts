@@ -135,3 +135,27 @@ describe("Concerts lead and options (VP 2-12)", () => {
     expect(page).toContain('<BioSection divider labelledBy="concerts-options" column="">');
   });
 });
+
+describe("What the Fo (VP 12-12)", () => {
+  it("is the newest single, with the links VP sent and the client's cover", async () => {
+    const { demoReleases } = await import("@/data/demo/content");
+    const fo = demoReleases.filter((r) => r.slug === "what-the-fo");
+    expect(fo).toHaveLength(1);
+    expect(fo[0]).toMatchObject({
+      title: "What the Fo",
+      releaseType: "SINGLE",
+      relationshipType: "OWN_RELEASE",
+      releaseDate: "2026-12-11",
+      year: 2026,
+      labelName: "Meyredi Records",
+      artworkUrl: "/images/releases/what-the-fo.jpg",
+      spotifyUrl: "https://open.spotify.com/track/7ugBLEmDqkoik36JmDy5KW",
+      appleMusicUrl: "https://music.apple.com/nl/album/what-the-fo-extended-version/6840632393?i=6840632394&l=en-GB",
+      youtubeUrl: "https://music.youtube.com/watch?v=tPTqysqAJ_4",
+      status: "PUBLISHED",
+      featured: true,
+    });
+    expect(jpegSize(path.join(process.cwd(), "public/images/releases/what-the-fo.jpg"))).toEqual({ width: 1200, height: 1200 });
+    expect(demoReleases.filter((r) => r.featured).map((r) => r.slug)).toEqual(["what-the-fo"]);
+  });
+});

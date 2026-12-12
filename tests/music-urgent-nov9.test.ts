@@ -103,6 +103,7 @@ describe("02 three collaborations", () => {
 
   it("lists every single in the overview's order on /music and the homepage shelf", () => {
     expect([...published].sort(byReleaseDateDesc).map((r) => r.title)).toEqual([
+      "What the Fo", // 12-12 (VP), released 11-12-2026
       "Dance With This Mess",
       "Falling for You",
       "Keep Your Eye on the Sparrow (Special 45 Version)",
